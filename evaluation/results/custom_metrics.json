@@ -1,0 +1,113 @@
+{
+ "guard_margin": 0.5,
+ "results": {
+  "A. Rule-based only": {
+   "sentences": 60,
+   "TP": 34,
+   "FP": 2,
+   "FN": 12,
+   "precision": 0.9444444444444444,
+   "recall": 0.7391304347826086,
+   "f0.5": 0.8947368421052632,
+   "gleu": 0.8653291911208595,
+   "exact_match": 0.8166666666666667,
+   "detection_precision": 0.9722222222222222,
+   "detection_recall": 0.7954545454545454,
+   "detection_f0.5": 0.9308510638297871,
+   "control_sentences": 16,
+   "overcorrected": 1,
+   "overcorrection_rate": 0.0625,
+   "category_accuracy": 0.7954545454545454,
+   "per_category_exact": {
+    "Subject-verb agreement": "10/10",
+    "Preposition": "6/7",
+    "Article and determiner": "3/6",
+    "Verb tense and aspect": "4/6",
+    "Pronoun": "4/5",
+    "Word order": "3/5",
+    "Singular/plural noun": "4/5"
+   }
+  },
+  "B. Pretrained T5 only": {
+   "sentences": 60,
+   "TP": 25,
+   "FP": 0,
+   "FN": 21,
+   "precision": 1.0,
+   "recall": 0.5434782608695652,
+   "f0.5": 0.8561643835616439,
+   "gleu": 0.766846398264373,
+   "exact_match": 0.6833333333333333,
+   "detection_precision": 1.0,
+   "detection_recall": 0.5681818181818182,
+   "detection_f0.5": 0.8680555555555556,
+   "control_sentences": 16,
+   "overcorrected": 0,
+   "overcorrection_rate": 0.0,
+   "category_accuracy": 0.5227272727272727,
+   "per_category_exact": {
+    "Subject-verb agreement": "8/10",
+    "Preposition": "4/7",
+    "Article and determiner": "4/6",
+    "Verb tense and aspect": "2/6",
+    "Pronoun": "2/5",
+    "Word order": "0/5",
+    "Singular/plural noun": "5/5"
+   }
+  },
+  "C. Hybrid (rules + T5), no guard": {
+   "sentences": 60,
+   "TP": 38,
+   "FP": 1,
+   "FN": 8,
+   "precision": 0.9743589743589743,
+   "recall": 0.8260869565217391,
+   "f0.5": 0.9405940594059407,
+   "gleu": 0.9059371538442991,
+   "exact_match": 0.8833333333333333,
+   "detection_precision": 0.9743589743589743,
+   "detection_recall": 0.8636363636363636,
+   "detection_f0.5": 0.95,
+   "control_sentences": 16,
+   "overcorrected": 1,
+   "overcorrection_rate": 0.0625,
+   "category_accuracy": 0.8409090909090909,
+   "per_category_exact": {
+    "Subject-verb agreement": "10/10",
+    "Preposition": "6/7",
+    "Article and determiner": "6/6",
+    "Verb tense and aspect": "4/6",
+    "Pronoun": "4/5",
+    "Word order": "3/5",
+    "Singular/plural noun": "5/5"
+   }
+  },
+  "D. Hybrid + over-correction guard": {
+   "sentences": 60,
+   "TP": 37,
+   "FP": 2,
+   "FN": 9,
+   "precision": 0.9487179487179487,
+   "recall": 0.8043478260869565,
+   "f0.5": 0.9158415841584159,
+   "gleu": 0.8997562824564285,
+   "exact_match": 0.8666666666666667,
+   "detection_precision": 0.9743589743589743,
+   "detection_recall": 0.8636363636363636,
+   "detection_f0.5": 0.95,
+   "control_sentences": 16,
+   "overcorrected": 1,
+   "overcorrection_rate": 0.0625,
+   "category_accuracy": 0.8409090909090909,
+   "per_category_exact": {
+    "Subject-verb agreement": "10/10",
+    "Preposition": "6/7",
+    "Article and determiner": "5/6",
+    "Verb tense and aspect": "4/6",
+    "Pronoun": "4/5",
+    "Word order": "3/5",
+    "Singular/plural noun": "5/5"
+   }
+  }
+ }
+}

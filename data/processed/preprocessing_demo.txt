@@ -1,0 +1,18 @@
+RAW ESSAY (CEFR B1.ii), first 600 characters
+'Dear Paul!\n\nI haven´t written you for ages but I was very busy because of the exams at the University.What about you?What´s new in Brazil?As you know,my friend John asked me to help him with the organization at the concert,which was performed last month.So I was there something like staff.\nMy work consisted of making press advertising,providing all ticket,food for musicians and things like that.I got two free V.I.P tickets,so I took my girlfriend and we were there together.When the concert finished,we went to cloakroom to get signatures from musicians.I felt like a star!Crowded of people were '
+
+AFTER normalize(): 945 characters -> 963 characters
+
+AFTER split_sentences(): 19 sentences
+ 1. Dear Paul!
+ 2. I haven't written you for ages but I was very busy because of the exams at the University.
+ 3. What about you?
+ 4. What's new in Brazil?
+ 5. As you know, my friend John asked me to help him with the organization at the concert, which was performed last month.
+ 6. So I was there something like staff.
+ 7. My work consisted of making press advertising, providing all ticket, food for musicians and things like that.
+ 8. I got two free V.I.P tickets, so I took my girlfriend and we were there together.
+ 9. When the concert finished, we went to cloakroom to get signatures from musicians.
+10. I felt like a star!
+11. Crowded of people were waiting in front of the cloakroom for the signatures, but only me and my sweety girlfriend got them.
+12. People were so envious...

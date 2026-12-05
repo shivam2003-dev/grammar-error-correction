@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# BEA-2019 data is licensed for research use and must not be redistributed: run data/prepare_dataset.py --download
+data/bea2019/
+data/doc-gec/
+data/processed/bea_dev_sentences.jsonl
+data/processed/bea_tune.jsonl
+data/processed/bea_eval.jsonl
+evaluation/results/bea_outputs_*.csv
+evaluation/results/tune_outputs_*.csv
+*.zip
+report/members.json
+report/*.docx
+report/lab_note.txt

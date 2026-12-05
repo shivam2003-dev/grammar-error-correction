@@ -1,0 +1,109 @@
+{
+ "guard_margin": 0.5,
+ "results": {
+  "A. Rule-based only": {
+   "sentences": 300,
+   "TP": 8,
+   "FP": 19,
+   "FN": 490,
+   "precision": 0.2962962962962963,
+   "recall": 0.01606425702811245,
+   "f0.5": 0.06600660066006599,
+   "gleu": 0.6183533708213163,
+   "exact_match": 0.3333333333333333,
+   "detection_precision": 1.0,
+   "detection_recall": 0.115,
+   "detection_f0.5": 0.39383561643835624,
+   "control_sentences": 100,
+   "overcorrected": 0,
+   "overcorrection_rate": 0.0,
+   "category_accuracy": 0.037037037037037035,
+   "per_category_exact": {
+    "Article and determiner": "0/9",
+    "Preposition": "0/7",
+    "Word order": "0/4",
+    "Singular/plural noun": "0/3",
+    "Verb tense and aspect": "0/3",
+    "Pronoun": "0/1"
+   }
+  },
+  "B. Pretrained T5 only": {
+   "sentences": 300,
+   "TP": 133,
+   "FP": 110,
+   "FN": 365,
+   "precision": 0.5473251028806584,
+   "recall": 0.26706827309236947,
+   "f0.5": 0.4523809523809524,
+   "gleu": 0.6997153244249994,
+   "exact_match": 0.37,
+   "detection_precision": 0.8866666666666667,
+   "detection_recall": 0.665,
+   "detection_f0.5": 0.83125,
+   "control_sentences": 100,
+   "overcorrected": 17,
+   "overcorrection_rate": 0.17,
+   "category_accuracy": 0.25925925925925924,
+   "per_category_exact": {
+    "Article and determiner": "2/9",
+    "Preposition": "1/7",
+    "Word order": "1/4",
+    "Singular/plural noun": "1/3",
+    "Verb tense and aspect": "1/3",
+    "Pronoun": "0/1"
+   }
+  },
+  "C. Hybrid (rules + T5), no guard": {
+   "sentences": 300,
+   "TP": 131,
+   "FP": 119,
+   "FN": 367,
+   "precision": 0.524,
+   "recall": 0.26305220883534136,
+   "f0.5": 0.43724966622162886,
+   "gleu": 0.6973396614616086,
+   "exact_match": 0.37333333333333335,
+   "detection_precision": 0.8874172185430463,
+   "detection_recall": 0.67,
+   "detection_f0.5": 0.8333333333333333,
+   "control_sentences": 100,
+   "overcorrected": 17,
+   "overcorrection_rate": 0.17,
+   "category_accuracy": 0.25925925925925924,
+   "per_category_exact": {
+    "Article and determiner": "2/9",
+    "Preposition": "1/7",
+    "Word order": "1/4",
+    "Singular/plural noun": "1/3",
+    "Verb tense and aspect": "1/3",
+    "Pronoun": "0/1"
+   }
+  },
+  "D. Hybrid + over-correction guard": {
+   "sentences": 300,
+   "TP": 63,
+   "FP": 46,
+   "FN": 435,
+   "precision": 0.5779816513761468,
+   "recall": 0.12650602409638553,
+   "f0.5": 0.3372591006423982,
+   "gleu": 0.6557313651629582,
+   "exact_match": 0.36666666666666664,
+   "detection_precision": 0.9743589743589743,
+   "detection_recall": 0.38,
+   "detection_f0.5": 0.7421874999999999,
+   "control_sentences": 100,
+   "overcorrected": 2,
+   "overcorrection_rate": 0.02,
+   "category_accuracy": 0.2222222222222222,
+   "per_category_exact": {
+    "Article and determiner": "2/9",
+    "Preposition": "1/7",
+    "Word order": "1/4",
+    "Singular/plural noun": "1/3",
+    "Verb tense and aspect": "0/3",
+    "Pronoun": "0/1"
+   }
+  }
+ }
+}

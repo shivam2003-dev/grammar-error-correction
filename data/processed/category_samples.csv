@@ -1,0 +1,57 @@
+category,errant_type,source,reference
+Subject-verb agreement,R:VERB:SVA,"In my opinion, the transportation in our city have nothing to criticize expect that.","In my opinion, the transportation in our city has nothing to criticize expect that."
+Subject-verb agreement,R:VERB:SVA,Not only me but also every Indian always follow Sachin for cricket.,Not only me but also every Indian always follows Sachin for cricket.
+Subject-verb agreement,R:VERB:SVA,New Eltham have beautiful parks where you can relax from the busy place.,New Eltham has beautiful parks where you can relax from the busy place.
+Subject-verb agreement,R:VERB:SVA,"However, I believe the educational programmes on TV still plays a vital role in educating both adults and young children.","However, I believe the educational programmes on TV still play a vital role in educating both adults and young children."
+Subject-verb agreement,R:VERB:SVA,Facing the murder directly makes the horror penetrates into our hearts.,Facing the murder directly makes the horror penetrate into our hearts.
+Subject-verb agreement,R:VERB:SVA,"To make sure you get the position successfully, here are some useful advice and information you might want to know.","To make sure you get the position successfully, here is some useful advice and information you might want to know."
+Subject-verb agreement,R:VERB:SVA,Here there is one: do television offer highly likely opportunities for the audience in an educational way?,Here there is one: does television offer highly likely opportunities for the audience in an educational way?
+Subject-verb agreement,R:VERB:SVA,"Organized shares, where everyone clean up the village.","Organized shares, where everyone cleans up the village."
+Verb tense and aspect,R:VERB:TENSE,She has become ugly and grew worse by the day.,She has become ugly and grows worse by the day.
+Verb tense and aspect,R:VERB:TENSE,I learn English to improve the general quality of my sentences!,I am learning English to improve the general quality of my sentences!
+Verb tense and aspect,R:VERB:TENSE,You may consider my advice.,You should consider my advice.
+Verb tense and aspect,R:VERB:TENSE,I met many people in the park.,I meet many people in the park.
+Verb tense and aspect,R:VERB:TENSE,She knew she was adopted since she was 7 years old because her parents told her about it.,She had known she was adopted since she was 7 years old because her parents told her about it.
+Verb tense and aspect,R:VERB:TENSE,She open her eyes and the first thing that she saw was the black sky.,She opened her eyes and the first thing that she saw was the black sky.
+Verb tense and aspect,R:VERB:TENSE,He has broken up with Mel and it made her much more sad.,He broke up with Mel and it made her much more sad.
+Verb tense and aspect,R:VERB:TENSE,"You must know that I'm a very responsible, kind and funny person.","You should know that I'm a very responsible, kind and funny person."
+Article and determiner,M:DET,The graph illustrates the four different sources of consumption of fish and other meat in European country from 1979 to 2004.,The graph illustrates the four different sources of consumption of fish and other meat in a European country from 1979 to 2004.
+Article and determiner,M:DET,"Sometimes, I play it near sports centre.","Sometimes, I play it near a sports centre."
+Article and determiner,U:DET,Voltaire chooses not to stay away from the church and state issues.,Voltaire chooses not to stay away from church and state issues.
+Article and determiner,M:DET,"When we imagine future, we rarely imagine overcrowded buses and rusty subway trains.","When we imagine the future, we rarely imagine overcrowded buses and rusty subway trains."
+Article and determiner,U:DET,"The manager of all this project is Miss June Sid, our science teacher.","The manager of this project is Miss June Sid, our science teacher."
+Article and determiner,M:DET,I think it was the most difficult part of the concert because of singers.,I think it was the most difficult part of the concert because of the singers.
+Article and determiner,M:DET,"When he was 18, he played first game for India.","When he was 18, he played his first game for India."
+Article and determiner,M:DET,"If your friendship is real, you will always find point between your opinion and your friend's one.","If your friendship is real, you will always find a point between your opinion and your friend's one."
+Preposition,M:PREP,"At the same time, people have a chance to go sacred places in order to renew their spirits and souls.","At the same time, people have a chance to go to sacred places in order to renew their spirits and souls."
+Preposition,R:PREP,I am planning to gain admission into the university of my choice in order to obtain a bachelor's degree.,I am planning to gain admission at the university of my choice in order to obtain a bachelor's degree.
+Preposition,R:PREP,Don't you think you are worth getting the highest score one could aim at?,Don't you think you are worth getting the highest score one could aim for?
+Preposition,R:PREP,The wonderful colours of flowers with the sunshine are fabulous.,The wonderful colours of flowers in the sunshine are fabulous.
+Preposition,R:PREP,"For instance, in stressful life conditions people can make bad decisions for their future.","For instance, in stressful life conditions people can make bad decisions about their future."
+Preposition,R:PREP,Puerquitour: A great experience to your mouth.,Puerquitour: A great experience for your mouth.
+Preposition,R:PREP,The ancient Egyptians divided the year for three seasons compared to dry or wet period.,The ancient Egyptians divided the year into three seasons compared to dry or wet period.
+Preposition,U:PREP,I have a plan to study of the equilibrium properties of condensed - phase systems.,I have a plan to study the equilibrium properties of condensed - phase systems.
+Pronoun,M:PRON,"When visit different places, you get to see different environments, cultures, people and even different languages.","When you visit different places, you get to see different environments, cultures, people and even different languages."
+Pronoun,R:PRON,It does not mean you will never find one.,That does not mean you will never find one.
+Pronoun,M:PRON,and sophisticated and can travel faster.,and sophisticated and you can travel faster.
+Pronoun,U:PRON,"Cycling to school, to work or to do any other activity it is not a common habit in Spain.","Cycling to school, to work or to do any other activity is not a common habit in Spain."
+Pronoun,R:PRON,The are not strong enough and if captured could be raped.,They are not strong enough and if captured could be raped.
+Pronoun,R:PRON,"Women should be created equal, but they can only do what nature intended they to do...","Women should be created equal, but they can only do what nature intended them to do..."
+Pronoun,M:PRON,I play football because I like but the only reason that I do it hardly is because of my dad.,I play football because I like it but the only reason that I do it hardly is because of my dad.
+Pronoun,R:PRON,"Despite it, there are a few plans to increase the green areas and revitalize the town.","Despite this, there are a few plans to increase the green areas and revitalize the town."
+Word order,R:WO,I am good too at working in a team.,I am good at working in a team too.
+Word order,R:WO,Just you have to deal with the game.,You just have to deal with the game.
+Word order,R:WO,"On the other hand, I have the theoretical knowledge to use new the technologies this great project requires.","On the other hand, I have the theoretical knowledge to use the new technologies this great project requires."
+Word order,R:WO,"Recently, several of the buildings have been restored and we can now better see their beautiful gilding and carvings.","Recently, several of the buildings have been restored and we can now see their beautiful gilding and carvings better."
+Word order,R:WO,We live in a world that day to day changes and people need to develop their skills and overcome.,We live in a world that changes day to day and people need to develop their skills and overcome.
+Word order,R:WO,Only by characters Chinese literature can send off its brilliance.,Only by characters Chinese can literature send off its brilliance.
+Word order,R:WO,I am very used to dealing with young people as last year I worked at a scout camp.,I am very used to dealing with young people as I worked at a scout camp last year.
+Word order,R:WO,"The town is the 2nd largest urban agglomeration in the country, producing daily large amounts of waste.""","The town is the 2nd largest urban agglomeration in the country, producing large amounts of waste daily."""
+Singular/plural noun,R:NOUN:INFL,I could invite my friends and relativs.,I could invite my friends and relatives.
+Singular/plural noun,R:NOUN:NUM,"Secondly, the public vehicle route are more far than usual route.","Secondly, the public vehicle routes are more far than usual route."
+Singular/plural noun,R:NOUN:NUM,"In fact, along with agreeable and pleasant comments, there are also small amounts of aggressive and even racist comment.","In fact, along with agreeable and pleasant comments, there are also small amounts of aggressive and even racist comments."
+Singular/plural noun,R:NOUN:NUM,There are three reason to choose this.,There are three reasons to choose this.
+Singular/plural noun,R:NOUN:NUM,Bodies can start their days in a test tubes.,Bodies can start their days in a test tube.
+Singular/plural noun,R:NOUN:NUM,"Second, public transport saves city spaces.","Second, public transport saves city space."
+Singular/plural noun,R:NOUN:NUM,We usually set our clock back an hour in October.,We usually set our clocks back an hour in October.
+Singular/plural noun,R:NOUN:NUM,More reasons and detail will be shed light on in the following paragraphs.,More reasons and details will be shed light on in the following paragraphs.

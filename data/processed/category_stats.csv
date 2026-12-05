@@ -1,0 +1,15 @@
+category,core_category,gold_edits,share_of_edits_%,sentences_containing
+Other,no,2042,27.37,1363
+Punctuation,no,1478,19.81,1053
+Article and determiner,yes,796,10.67,660
+Preposition,yes,740,9.92,620
+Verb tense and aspect,yes,473,6.34,381
+Spelling,no,387,5.19,310
+Capitalisation and spacing,no,352,4.72,274
+Word form,no,270,3.62,242
+Singular/plural noun,yes,261,3.5,224
+Verb form,no,241,3.23,219
+Pronoun,yes,178,2.39,156
+Subject-verb agreement,yes,148,1.98,142
+Word order,yes,95,1.27,93
+No error (already correct),-,0,0,1565

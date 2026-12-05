@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammar Error Detection and Correction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">NLP Applications &middot; Assignment 1 &middot; PS-E</p>
+      <h1>Grammar Error Detection <span>&amp;</span> Correction</h1>
+      <p class="lede">A hybrid engine: dependency-based grammar rules, a pretrained T5 sequence-to-sequence
+        model, and an over-correction guard that leaves correct sentences untouched.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title">Your text</h2>
+        <span id="counter" class="counter">0 / {{ max_chars }}</span>
+      </div>
+      <textarea id="text" maxlength="{{ max_chars }}" spellcheck="false"
+        placeholder="Type or paste one or more English sentences, e.g. She go to college every day. They was playing cricket."></textarea>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip" data-example="She go to college every day. They was playing cricket.">Agreement</button>
+        <button type="button" class="chip" data-example="I have seen him yesterday. I have seen him before.">Tense in context</button>
+        <button type="button" class="chip" data-example="He bought an university book. She waited for a hour.">Articles</button>
+        <button type="button" class="chip" data-example="I am interested on NLP. She discussed about the research proposal.">Prepositions</button>
+        <button type="button" class="chip" data-example="I do not know where is he going. Many student are absent today. She hurt himself.">Mixed</button>
+        <button type="button" class="chip" data-example="The students completed their assignments. If I were you, I would accept the offer.">Correct text</button>
+      </div>
+
+      <div class="actions">
+        <label class="mode">Engine
+          <select id="mode">
+            <option value="hybrid" selected>Hybrid: rules + T5 + guard</option>
+            <option value="hybrid_noguard">Hybrid without guard</option>
+            <option value="model">T5 model only</option>
+            <option value="rule">Rules only</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button type="button" id="clear" class="btn ghost">Clear</button>
+          <button type="button" id="check" class="btn primary">Check Grammar</button>
+        </div>
+      </div>
+      <p id="message" class="message" role="alert" hidden></p>
+    </section>
+
+    <section id="output" class="output" aria-live="polite" hidden>
+      <div id="summary" class="summary"></div>
+
+      <div class="panel compare">
+        <div class="col">
+          <h3><i class="dot bad"></i>Original text</h3>
+          <p id="full-original" class="text"></p>
+        </div>
+        <div class="col">
+          <h3><i class="dot good"></i>Corrected text
+            <button type="button" id="copy" class="link">Copy</button></h3>
+          <p id="full-corrected" class="text"></p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Sentence-by-sentence analysis</h2>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Frontend: HTML, CSS, JavaScript <code>fetch()</code> &rarr; <code>POST /correct</code> (JSON) &rarr; Flask &rarr; spaCy rules + T5 + ERRANT.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
