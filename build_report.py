@@ -121,6 +121,7 @@ p("Group 162", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()
 table(["Name", "BITS ID", "Contribution"], [(n, i, "100% (equal contribution)") for n, i in MEMBERS], [2.6, 1.6, 2.2], size=10.5)
 p("Source code: %s\nStatic demo of the interface: %s" % (REPO, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); lab screenshots are in Section 11.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Use of pretrained models: the T5 grammar-correction checkpoint and the spaCy English pipeline are used for "
   "inference only. No model was trained or fine-tuned in this project.", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_page_break()
@@ -335,11 +336,6 @@ figure("06_guard_blocks_model_edit.png", "Figure 5. The over-correction guard bl
 figure("07_empty_input_error.png", "Figure 6. Handling of empty input.", 5.6)
 figure("08_backend_connection_error.png", "Figure 7. Handling of a backend connection failure.", 5.6)
 figure("09_mobile_responsive.png", "Figure 8. Responsive layout on a 390 px wide phone screen.", 2.4)
-figure("10_lab_terminal_api_test.jpg", "Figure 9. BITS Prayogshala lab VM: Flask server started, POST /correct tested with curl.", 6.0)
-figure("11_lab_app_home.jpg", "Figure 10. The application opened in Firefox on the Prayogshala lab VM.", 6.0)
-figure("12_lab_app_result.jpg", "Figure 11. Correction result on the Prayogshala lab VM.", 6.0)
-figure("13_lab_app_result_details.jpg", "Figure 12. Per-sentence error categories and explanations on the Prayogshala lab VM.", 6.0)
-figure("14_lab_issue_connection_limit.jpg", "Figure 13. Lab issue: remote-desktop reconnection refused (simultaneous connection limit).", 6.0)
 
 # ------------------------------------------------------------------ 7
 h("7. Sample input and output")
@@ -348,7 +344,7 @@ table(["No.", "Input sentence", "System output", "Detected category", "Result"],
       [(i, hyb["T%02d" % i]["source"], hyb["T%02d" % i]["output"], hyb["T%02d" % i]["predicted_category"],
         "Correct" if hyb["T%02d" % i]["exact_match"] == "True" else "Wrong") for i in range(1, 11)],
       [0.4, 2.1, 2.1, 1.4, 0.6], size=8.5)
-figure("03_ten_illustrative_cases.png", "Figure 14. The ten illustrative sentences in the interface (top of the page).", 4.6)
+figure("03_ten_illustrative_cases.png", "Figure 9. The ten illustrative sentences in the interface (top of the page).", 4.6)
 
 # ------------------------------------------------------------------ 8
 h("8. Evaluation results (Task 4)")
@@ -549,10 +545,16 @@ bullets([
 ])
 
 # ------------------------------------------------------------------ 11
-h("11. Implementation platform and execution instructions")
+h("11. Implementation on the BITS Prayogshala lab and execution instructions")
 lab_note = os.path.join(ROOT, "report", "lab_note.txt")
 if os.path.exists(lab_note):
     p(open(lab_note).read().strip())
+figure("15_lab_portal_session_running.jpg", "Figure 10. BITS Prayogshala portal: virtual lab session NLP APPLICATIONS - AIMLCZG519 in RUNNING state.", 6.0)
+figure("10_lab_terminal_api_test.jpg", "Figure 11. Prayogshala lab VM: Flask server started and POST /correct tested with curl.", 6.0)
+figure("11_lab_app_home.jpg", "Figure 12. The application opened in Firefox on the Prayogshala lab VM.", 6.0)
+figure("12_lab_app_result.jpg", "Figure 13. Correction result on the Prayogshala lab VM.", 6.0)
+figure("13_lab_app_result_details.jpg", "Figure 14. Per-sentence error categories and explanations on the Prayogshala lab VM.", 6.0)
+figure("14_lab_issue_connection_limit.jpg", "Figure 15. Lab issue: remote-desktop reconnection refused (simultaneous connection limit).", 6.0)
 p("Requirements: Python 3.9 or newer, internet access for the first run (pip packages and the T5 weights, about 900 MB).")
 code("python3 -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython app.py            # then open http://127.0.0.1:5000\n\n"
      "python data/prepare_dataset.py --download     # Task 1: BEA-2019 preparation\npython evaluation/evaluate.py                 # Task 4: 60 test sentences\n"
