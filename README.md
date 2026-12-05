@@ -39,7 +39,7 @@ preposition, pronoun, word order, singular/plural noun (plus spelling / word for
 
 ## Install and run
 
-Python 3.9+ (tested on 3.10 and 3.13). About 1.5 GB of disk for PyTorch wheels and the T5 weights.
+Python 3.9+ (tested on 3.13). About 1.5 GB of disk for PyTorch wheels and the T5 weights.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate

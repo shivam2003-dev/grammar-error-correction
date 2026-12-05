@@ -90,7 +90,7 @@ def table(header, rows, widths=None, size=9):
     return t
 
 
-def figure(name, caption, width=6.3):
+def figure(name, caption, width=6.6):
     path = os.path.join(SHOTS, name)
     if not os.path.exists(path):
         return
@@ -121,7 +121,7 @@ p("Group 162", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()
 table(["Name", "BITS ID", "Contribution"], [(n, i, "100% (equal contribution)") for n, i in MEMBERS], [2.6, 1.6, 2.2], size=10.5)
 p("Source code: %s\nStatic demo of the interface: %s" % (REPO, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
-p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); lab screenshots are in Section 11.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); all screenshots in this report were taken on the lab VM.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Use of pretrained models: the T5 grammar-correction checkpoint and the spaCy English pipeline are used for "
   "inference only. No model was trained or fine-tuned in this project.", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_page_break()
@@ -326,16 +326,16 @@ bullets([
     "JSON.stringify({text, mode}); the JSON response is rendered by building DOM nodes, so the page never reloads. User text is inserted with textContent only, which prevents HTML injection.",
     "Error handling: empty input (message, no request sent); HTTP errors (the server's JSON error message is shown); invalid or "
     "malformed JSON (structure check); backend not reachable (TypeError from fetch); time-out with AbortController. The button is disabled with a spinner while waiting.",
-    "Responsive design: CSS grid with a breakpoint at 720 px; on phones the two columns stack and the error table becomes a list.",
+    "Responsive design: CSS grid with a breakpoint at 720 px; on narrow screens the two columns stack and the error table becomes a list.",
 ])
-figure("01_home.png", "Figure 1. Home page: input section with the Check Grammar and Clear buttons.")
-figure("02_basic_correction.png", "Figure 2. Result for the example request of the problem statement.", 5.6)
-figure("04_context_dependent.png", "Figure 3. Context-dependent correction: \"have seen ... yesterday\" is changed, \"have seen ... before\" is not.", 5.0)
-figure("05_correct_sentences_unchanged.png", "Figure 4. Grammatically correct sentences are returned unchanged.", 5.0)
-figure("06_guard_blocks_model_edit.png", "Figure 5. The over-correction guard blocks a low-confidence model suggestion and reports it.", 5.2)
-figure("07_empty_input_error.png", "Figure 6. Handling of empty input.", 5.6)
-figure("08_backend_connection_error.png", "Figure 7. Handling of a backend connection failure.", 5.6)
-figure("09_mobile_responsive.png", "Figure 8. Responsive layout on a 390 px wide phone screen.", 2.4)
+figure("01_home.jpg", "Figure 1. Home page on the Prayogshala lab VM: input section with the Check Grammar and Clear buttons.")
+figure("02_basic_correction.jpg", "Figure 2. Result for the example request of the problem statement.")
+figure("04_context_dependent.jpg", "Figure 3. Context-dependent correction: \"have seen ... yesterday\" is changed, \"have seen ... before\" is not.")
+figure("05_correct_sentences_unchanged.jpg", "Figure 4. Grammatically correct sentences are returned unchanged.")
+figure("06_guard_blocks_model_edit.jpg", "Figure 5. The over-correction guard blocks a low-confidence model suggestion and reports it (Sentence 1).")
+figure("07_empty_input_error.jpg", "Figure 6. Handling of empty input.")
+figure("08_backend_connection_error.jpg", "Figure 7. Handling of a backend connection failure (Flask server stopped).")
+figure("09_responsive_narrow_viewport.jpg", "Figure 8. Responsive layout in a 480 px wide viewport (Firefox Responsive Design Mode).")
 
 # ------------------------------------------------------------------ 7
 h("7. Sample input and output")
@@ -344,7 +344,7 @@ table(["No.", "Input sentence", "System output", "Detected category", "Result"],
       [(i, hyb["T%02d" % i]["source"], hyb["T%02d" % i]["output"], hyb["T%02d" % i]["predicted_category"],
         "Correct" if hyb["T%02d" % i]["exact_match"] == "True" else "Wrong") for i in range(1, 11)],
       [0.4, 2.1, 2.1, 1.4, 0.6], size=8.5)
-figure("03_ten_illustrative_cases.png", "Figure 9. The ten illustrative sentences in the interface (top of the page).", 4.6)
+figure("03_ten_illustrative_cases.jpg", "Figure 9. The ten illustrative sentences in the interface: 9 errors fixed, 1 sentence already correct.")
 
 # ------------------------------------------------------------------ 8
 h("8. Evaluation results (Task 4)")
@@ -549,12 +549,8 @@ h("11. Implementation on the BITS Prayogshala lab and execution instructions")
 lab_note = os.path.join(ROOT, "report", "lab_note.txt")
 if os.path.exists(lab_note):
     p(open(lab_note).read().strip())
-figure("15_lab_portal_session_running.jpg", "Figure 10. BITS Prayogshala portal: virtual lab session NLP APPLICATIONS - AIMLCZG519 in RUNNING state.", 6.0)
-figure("10_lab_terminal_api_test.jpg", "Figure 11. Prayogshala lab VM: Flask server started and POST /correct tested with curl.", 6.0)
-figure("11_lab_app_home.jpg", "Figure 12. The application opened in Firefox on the Prayogshala lab VM.", 6.0)
-figure("12_lab_app_result.jpg", "Figure 13. Correction result on the Prayogshala lab VM.", 6.0)
-figure("13_lab_app_result_details.jpg", "Figure 14. Per-sentence error categories and explanations on the Prayogshala lab VM.", 6.0)
-figure("14_lab_issue_connection_limit.jpg", "Figure 15. Lab issue: remote-desktop reconnection refused (simultaneous connection limit).", 6.0)
+figure("00_lab_portal_session_running.jpg", "Figure 10. BITS Prayogshala portal: virtual lab session NLP APPLICATIONS - AIMLCZG519 in RUNNING state.")
+figure("10_lab_terminal_api_test.jpg", "Figure 11. Prayogshala lab VM terminal: Flask server started and POST /correct tested with curl.")
 p("Requirements: Python 3.9 or newer, internet access for the first run (pip packages and the T5 weights, about 900 MB).")
 code("python3 -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython app.py            # then open http://127.0.0.1:5000\n\n"
      "python data/prepare_dataset.py --download     # Task 1: BEA-2019 preparation\npython evaluation/evaluate.py                 # Task 4: 60 test sentences\n"
