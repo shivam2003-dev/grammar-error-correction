@@ -335,8 +335,11 @@ figure("06_guard_blocks_model_edit.png", "Figure 5. The over-correction guard bl
 figure("07_empty_input_error.png", "Figure 6. Handling of empty input.", 5.6)
 figure("08_backend_connection_error.png", "Figure 7. Handling of a backend connection failure.", 5.6)
 figure("09_mobile_responsive.png", "Figure 8. Responsive layout on a 390 px wide phone screen.", 2.4)
-figure("10_lab_running.png", "Figure 9. The application running on the BITS Prayogshala lab virtual machine.", 6.0)
-figure("10_lab_issue.png", "Figure 9. Issue encountered on the BITS Prayogshala lab.", 6.0)
+figure("10_lab_terminal_api_test.jpg", "Figure 9. BITS Prayogshala lab VM: Flask server started, POST /correct tested with curl.", 6.0)
+figure("11_lab_app_home.jpg", "Figure 10. The application opened in Firefox on the Prayogshala lab VM.", 6.0)
+figure("12_lab_app_result.jpg", "Figure 11. Correction result on the Prayogshala lab VM.", 6.0)
+figure("13_lab_app_result_details.jpg", "Figure 12. Per-sentence error categories and explanations on the Prayogshala lab VM.", 6.0)
+figure("14_lab_issue_connection_limit.jpg", "Figure 13. Lab issue: remote-desktop reconnection refused (simultaneous connection limit).", 6.0)
 
 # ------------------------------------------------------------------ 7
 h("7. Sample input and output")
@@ -345,7 +348,7 @@ table(["No.", "Input sentence", "System output", "Detected category", "Result"],
       [(i, hyb["T%02d" % i]["source"], hyb["T%02d" % i]["output"], hyb["T%02d" % i]["predicted_category"],
         "Correct" if hyb["T%02d" % i]["exact_match"] == "True" else "Wrong") for i in range(1, 11)],
       [0.4, 2.1, 2.1, 1.4, 0.6], size=8.5)
-figure("03_ten_illustrative_cases.png", "Figure 10. The ten illustrative sentences in the interface (top of the page).", 4.6)
+figure("03_ten_illustrative_cases.png", "Figure 14. The ten illustrative sentences in the interface (top of the page).", 4.6)
 
 # ------------------------------------------------------------------ 8
 h("8. Evaluation results (Task 4)")

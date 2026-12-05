@@ -13,4 +13,4 @@ evaluation/results/tune_outputs_*.csv
 *.zip
 report/members.json
 report/*.docx
-report/lab_note.txt
+
