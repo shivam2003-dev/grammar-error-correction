@@ -1,17 +1,30 @@
-"""Generate the technical report (report/Group162_Technical_Report.docx) from the saved evaluation results."""
+"""Generate the technical report from the saved evaluation results.
+
+Writes report/Group162_Technical_Report.docx and, next to the project folder, a LaTeX version
+(../report_tex/Group162_Technical_Report.tex plus figures) that compiles with xelatex.
+"""
 import csv
 import json
 import os
 
+import re
+import shutil
+
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(ROOT, "evaluation", "results")
 SHOTS = os.path.join(ROOT, "screenshots")
 OUT = os.path.join(ROOT, "report", "Group162_Technical_Report.docx")
+# The LaTeX build is kept outside the application folder so that it is not part of the repository or the archive.
+TEX_DIR = os.path.join(os.path.dirname(ROOT), "report_tex")
+TEX_OUT = os.path.join(TEX_DIR, "Group162_Technical_Report.tex")
+ARCH = os.path.join(ROOT, "report", "architecture.png")
 REPO = "https://github.com/shivam2003-dev/grammar-error-correction"
 PAGES = "https://shivam2003-dev.github.io/grammar-error-correction/"
 
@@ -38,7 +51,33 @@ for s in doc.sections:
     s.top_margin = s.bottom_margin = Inches(0.8)
 
 
+TEX = []  # body of the LaTeX version, filled by the same helper calls that build the .docx
+
+
+def tex(text):
+    """Escape plain text for LaTeX."""
+    text = str(text).replace("\\", "\x00")
+    text = re.sub(r"([&%$#_{}])", r"\\\1", text)
+    text = text.replace("\x00", r"\textbackslash{}").replace("~", r"\textasciitilde{}").replace("^", r"\textasciicircum{}")
+    text = re.sub(r'(^|[\s(\[{])"(?=\S)', r"\1``", text).replace('"', "''")
+    text = text.replace("--", "-{}-").replace("->", r"\(\rightarrow\)").replace("<", r"\textless{}").replace(">", r"\textgreater{}")
+    text = text.replace("|", r"\textbar{}").replace("/", r"/\allowbreak{}")
+    return text
+
+
+def tex_size(size):
+    if not size:
+        return ""
+    for limit, cmd in ((8.4, r"\scriptsize"), (9.5, r"\footnotesize"), (10.9, r"\small"), (11.5, ""), (13, r"\large"),
+                       (15, r"\Large"), (19, r"\LARGE")):
+        if size <= limit:
+            return cmd
+    return r"\Huge"
+
+
 def h(text, level=1):
+    cmd = "section" if level == 1 else "subsection"
+    TEX.append("\\%s*{%s}\n\\addcontentsline{toc}{%s}{%s}" % (cmd, tex(text), cmd, tex(text)))
     return doc.add_heading(text, level)
 
 
@@ -50,21 +89,57 @@ def p(text, bold=False, italic=False, size=None, align=None):
         run.font.size = Pt(size)
     if align:
         para.alignment = align
+    body = tex(text).replace("\n", r"\\ ")
+    if bold:
+        body = r"\textbf{%s}" % body
+    if italic:
+        body = r"\textit{%s}" % body
+    body = "{%s %s\\par}" % (tex_size(size), body)
+    if align == WD_ALIGN_PARAGRAPH.CENTER:
+        body = r"{\centering %s}" % body
+    if bold and re.match(r"Table \d+\.", text):  # table caption: keep it with its table
+        after_heading = bool(TEX) and TEX[-1].lstrip().startswith(("\\section", "\\subsection"))
+        body = "%s%s\n\\nopagebreak[4]" % ("" if after_heading else "\\needspace{7\\baselineskip}\n", body)
+    TEX.append(body)
     return para
 
 
 def bullets(items):
     for it in items:
         doc.add_paragraph(it, style="List Bullet")
+    TEX.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(r"\item " + tex(it) for it in items))
 
 
 def code(text):
-    para = doc.add_paragraph()
+    """Code block: shaded, bordered, monospaced box that is never split across pages."""
+    t = doc.add_table(rows=1, cols=1)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    cell = t.rows[0].cells[0]
+    cell.width = Inches(6.5)
+    tc_pr = cell._tc.get_or_add_tcPr()
+    shade = OxmlElement("w:shd")
+    shade.set(qn("w:val"), "clear")
+    shade.set(qn("w:color"), "auto")
+    shade.set(qn("w:fill"), "F3F5F8")
+    tc_pr.append(shade)
+    borders = OxmlElement("w:tcBorders")
+    for side in ("top", "left", "bottom", "right"):
+        b = OxmlElement("w:" + side)
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "6")
+        b.set(qn("w:color"), "B8C0CC")
+        borders.append(b)
+    tc_pr.append(borders)
+    tr_pr = t.rows[0]._tr.get_or_add_trPr()
+    tr_pr.append(OxmlElement("w:cantSplit"))
+    para = cell.paragraphs[0]
+    para.paragraph_format.space_before = para.paragraph_format.space_after = Pt(4)
     run = para.add_run(text)
     run.font.name = "Consolas"
     run.font.size = Pt(8.5)
-    para.paragraph_format.left_indent = Inches(0.25)
-    return para
+    doc.add_paragraph()
+    TEX.append("\\begin{codebox}\n%s\n\\end{codebox}" % text)
+    return t
 
 
 def table(header, rows, widths=None, size=9):
@@ -87,17 +162,69 @@ def table(header, rows, widths=None, size=9):
             for i, w in enumerate(widths):
                 row.cells[i].width = Inches(w)
     doc.add_paragraph()
+
+    n = len(header)
+    weights = widths or [min(40, max(6, max(len(str(r[i])) for r in [header] + list(rows)))) for i in range(n)]
+    spec = "|".join("L{\\dimexpr %.4f\\textwidth-2\\tabcolsep\\relax}" % (0.985 * w / sum(weights)) for w in weights)
+    cell_tex = lambda c: re.sub(r"(\\_|:)(?=\w)", r"\1\\allowbreak{}", tex(c))
+    lines = ["\\begingroup%s\\setlength{\\tabcolsep}{4pt}\\renewcommand{\\arraystretch}{1.25}" % (tex_size(size) or r"\small"),
+             "\\begin{longtable}{|%s|}" % spec, "\\hline\\rowcolor{tablehead}",
+             " & ".join(r"\textbf{%s}" % tex(c) for c in header) + r" \\ \hline\endhead"]
+    lines += [" & ".join(cell_tex(c) for c in row) + r" \\ \hline" for row in rows]
+    TEX.append("\n".join(lines + ["\\end{longtable}\\endgroup"]))
     return t
 
 
-def figure(name, caption, width=6.6):
-    path = os.path.join(SHOTS, name)
+def figure(name, caption, width=6.6, folder=SHOTS):
+    path = os.path.join(folder, name)
     if not os.path.exists(path):
         return
     doc.add_picture(path, width=Inches(width))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    cap = p(caption, italic=True, size=9, align=WD_ALIGN_PARAGRAPH.CENTER)
+    TEX_FIGURES.append(path)
+    TEX.append("\\begin{figure}[H]\\centering\n\\includegraphics[width=%.3f\\textwidth,height=0.8\\textheight,keepaspectratio]{figures/%s}\n"
+               "\\par\\vspace{4pt}{\\footnotesize\\itshape %s\\par}\n\\end{figure}" % (min(1.0, width / 6.6), name, tex(caption)))
+    cap = doc.add_paragraph()
+    run = cap.add_run(caption)
+    run.italic = True
+    run.font.size = Pt(9)
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_after = Pt(10)
+
+
+TEX_FIGURES = []
+TEX_PREAMBLE = r"""\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in,top=0.85in,bottom=0.9in]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,float,longtable,array,needspace,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\definecolor{tablehead}{HTML}{DCE6F4}
+\definecolor{codeback}{HTML}{F3F5F8}
+\definecolor{codeframe}{HTML}{B8C0CC}
+\definecolor{titleblue}{HTML}{26348B}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\newtcblisting{codebox}{listing only, colback=codeback, colframe=codeframe, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=2pt, bottom=2pt,
+  listing options={basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true, breaklines=true, showstringspaces=false}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{8pt}
+\sloppy
+\begin{document}
+"""
+
+
+def save_tex():
+    os.makedirs(os.path.join(TEX_DIR, "figures"), exist_ok=True)
+    for path in TEX_FIGURES:
+        shutil.copy(path, os.path.join(TEX_DIR, "figures", os.path.basename(path)))
+    with open(TEX_OUT, "w", encoding="utf-8") as f:
+        f.write(TEX_PREAMBLE + "\n\n".join(TEX) + "\n\\end{document}\n")
+    print("Saved", TEX_OUT)
 
 
 def f3(x):
@@ -115,16 +242,19 @@ r = t.add_run("\n\nGrammar Error Detection and Correction Application")
 r.bold = True
 r.font.size = Pt(24)
 r.font.color.rgb = RGBColor(0x26, 0x34, 0x8B)
+TEX.append("\\thispagestyle{empty}\\vspace*{1.2in}\n{\\centering\\Huge\\bfseries\\color{titleblue} Grammar Error Detection and\\\\[4pt] Correction Application\\par}\\vspace{14pt}")
 p("Technical Report", size=16, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("NLP Applications (AIMLCZG519) - Assignment 1 - Problem Statement E", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Group 162", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()
+TEX.append("\\vspace{18pt}")
 table(["Name", "BITS ID", "Contribution"], [(n, i, "100% (equal contribution)") for n, i in MEMBERS], [2.6, 1.6, 2.2], size=10.5)
 p("Source code: %s\nStatic demo of the interface: %s" % (REPO, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); all screenshots in this report were taken on the lab VM.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Use of pretrained models: the T5 grammar-correction checkpoint and the spaCy English pipeline are used for "
   "inference only. No model was trained or fine-tuned in this project (see Section 4.8).", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_page_break()
+TEX.append("\\newpage\n\\tableofcontents\n\\newpage")
 
 # ------------------------------------------------------------------ 1
 h("1. Problem definition and objectives")
@@ -195,24 +325,8 @@ p("Example on a raw learner essay (data/processed/preprocessing_demo.txt): the r
 # ------------------------------------------------------------------ 3
 h("3. System architecture")
 p("The application has three layers that communicate only through a JSON REST interface.")
-code(
-    "+--------------------------- Layer 1: FRONTEND (browser) ----------------------------+\n"
-    "| templates/index.html   static/css/style.css   static/js/app.js                     |\n"
-    "| textarea, Check Grammar, Clear, highlighted original/corrected text, error table   |\n"
-    "+----------------------------------+--------------------------------------------------+\n"
-    "        fetch() POST /correct      |      ^   JSON: results[], corrected_text, summary\n"
-    "        {\"text\": \"...\"}            v      |\n"
-    "+--------------------------- Layer 2: BACKEND (Flask, app.py) ------------------------+\n"
-    "| validate request -> normalise -> split sentences -> call engine -> jsonify         |\n"
-    "| error handling: 400 invalid/empty, 415 not JSON, 404, 405, 500                     |\n"
-    "+----------------------------------+--------------------------------------------------+\n"
-    "                                   v\n"
-    "+--------------------------- Layer 3: NLP ENGINE (gec/) ------------------------------+\n"
-    "| [1] rules.py     8 rule families on the spaCy dependency parse (+ explanations)    |\n"
-    "| [2] model.py     pretrained T5 seq2seq proposes a corrected sentence               |\n"
-    "| [3] pipeline.py  over-correction guard filters the model's edits                   |\n"
-    "| [4] ERRANT       aligns original/corrected -> edit spans -> error categories       |\n"
-    "+-------------------------------------------------------------------------------------+")
+figure("architecture.png", "Architecture of the application: three layers, the JSON request/response path between "
+       "them, and the four stages of the NLP engine.", width=6.3, folder=os.path.dirname(ARCH))
 
 # ------------------------------------------------------------------ 4
 h("4. NLP model and processing engine (Task 2B)")
@@ -330,13 +444,24 @@ bullets([
 ])
 p("Example request and (abridged) response:", bold=True)
 code('POST /correct\nContent-Type: application/json\n\n{ "text": "She go to college every day. They was playing cricket." }')
-code('{ "mode": "hybrid",\n  "results": [\n    { "original": "She go to college every day.",\n      "error_category": "Subject-verb agreement",\n'
-     '      "corrected": "She goes to college every day.",\n      "has_error": true,\n      "errors": [ { "original_text": "go", "corrected_text": "goes",\n'
-     '                    "category": "Subject-verb agreement", "errant_type": "R:VERB:SVA",\n'
-     '                    "explanation": "The subject \'She\' is singular, so the verb must be \'goes\', not \'go\'.",\n'
-     '                    "source": "rule" } ] },\n    { "original": "They was playing cricket.",\n      "error_category": "Subject-verb agreement",\n'
-     '      "corrected": "They were playing cricket.", ... } ],\n  "corrected_text": "She goes to college every day. They were playing cricket.",\n'
-     '  "summary": { "sentences": 2, "sentences_with_errors": 2, "total_errors": 2 } }')
+code("""{ "mode": "hybrid",
+  "results": [
+    { "original": "She go to college every day.",
+      "error_category": "Subject-verb agreement",
+      "corrected": "She goes to college every day.",
+      "has_error": true,
+      "errors": [
+        { "original_text": "go",
+          "corrected_text": "goes",
+          "category": "Subject-verb agreement",
+          "errant_type": "R:VERB:SVA",
+          "explanation": "The subject 'She' is singular, so the verb must be 'goes', not 'go'.",
+          "source": "rule" } ] },
+    { "original": "They was playing cricket.",
+      "error_category": "Subject-verb agreement",
+      "corrected": "They were playing cricket.", ... } ],
+  "corrected_text": "She goes to college every day. They were playing cricket.",
+  "summary": { "sentences": 2, "sentences_with_errors": 2, "total_errors": 2 } }""")
 
 # ------------------------------------------------------------------ 6
 h("6. Frontend implementation (Task 3)")
@@ -597,3 +722,4 @@ bullets([
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 doc.save(OUT)
 print("Saved", OUT)
+save_tex()

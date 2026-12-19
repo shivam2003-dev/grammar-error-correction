@@ -16,6 +16,8 @@ Live app (Hugging Face Space, runs the full hybrid engine): https://shivam-kumar
 
 Docker: `docker build -t gec . && docker run -p 7860:7860 gec` (CPU image; `deploy_hf.sh` publishes it to a Hugging Face Space).
 
+![Architecture: frontend, Flask backend, NLP engine](report/architecture.png)
+
 ## Group members
 
 | Name | Contribution |
