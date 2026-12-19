@@ -27,6 +27,7 @@ TEX_OUT = os.path.join(TEX_DIR, "Group162_Technical_Report.tex")
 ARCH = os.path.join(ROOT, "report", "architecture.png")
 REPO = "https://github.com/shivam2003-dev/grammar-error-correction"
 PAGES = "https://shivam2003-dev.github.io/grammar-error-correction/"
+LIVE = "https://shivam-kumar17-grammar-error-correction.hf.space"
 
 # Names and BITS IDs are read from report/members.json, which is kept out of the public repository.
 MEMBERS = [tuple(m) for m in json.load(open(os.path.join(ROOT, "report", "members.json")))]
@@ -249,7 +250,7 @@ p("Group 162", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()
 TEX.append("\\vspace{18pt}")
 table(["Name", "BITS ID", "Contribution"], [(n, i, "100% (equal contribution)") for n, i in MEMBERS], [2.6, 1.6, 2.2], size=10.5)
-p("Source code: %s\nStatic demo of the interface: %s" % (REPO, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+p("Source code: %s\nLive application (Hugging Face Space, full hybrid engine): %s\nStatic demo of the interface: %s" % (REPO, LIVE, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); all screenshots in this report were taken on the lab VM.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Use of pretrained models: the T5 grammar-correction checkpoint and the spaCy English pipeline are used for "
   "inference only. No model was trained or fine-tuned in this project (see Section 4.8).", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -704,6 +705,9 @@ p("Requirements: Python 3.9 or newer, internet access for the first run (pip pac
 code("python3 -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython app.py            # then open http://127.0.0.1:5000\n\n"
      "python data/prepare_dataset.py --download     # Task 1: BEA-2019 preparation\npython evaluation/evaluate.py                 # Task 4: 60 test sentences\n"
      "python evaluation/evaluate.py --data bea      # Task 4: 300 BEA-2019 sentences\npython evaluation/evaluate.py --data tune --sweep   # guard threshold")
+p("Public deployment. The same code also runs as a Docker container (Dockerfile: CPU-only PyTorch, gunicorn) on a "
+  "Hugging Face Space: %s . It serves the full hybrid engine (rules + pretrained T5 + guard); the Space sleeps when idle "
+  "and takes about a minute to wake up." % LIVE)
 p("Deliverables in the submitted archive: app.py and gec/ (backend and NLP engine); templates/ and static/ (frontend); "
   "data/prepare_dataset.py and data/processed/ (dataset statistics and samples); evaluation/ (test sentences, metrics, "
   "evaluation script, results for every sentence and configuration); screenshots/; report/; README.md; requirements.txt.")
