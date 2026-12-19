@@ -123,7 +123,7 @@ table(["Name", "BITS ID", "Contribution"], [(n, i, "100% (equal contribution)") 
 p("Source code: %s\nStatic demo of the interface: %s" % (REPO, PAGES), size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Implemented and run on the BITS Prayogshala lab (NLP Applications - AIMLCZG519); all screenshots in this report were taken on the lab VM.", size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 p("Use of pretrained models: the T5 grammar-correction checkpoint and the spaCy English pipeline are used for "
-  "inference only. No model was trained or fine-tuned in this project.", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+  "inference only. No model was trained or fine-tuned in this project (see Section 4.8).", italic=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_page_break()
 
 # ------------------------------------------------------------------ 1
@@ -221,7 +221,8 @@ p("We chose the hybrid option of the problem statement. A first experiment showe
   "The pretrained T5 model corrected 7 of the 9 erroneous illustrative sentences but left \"He bought an university book\" "
   "and \"I have seen him yesterday\" unchanged, and it cannot explain its output. Hand-written rules are precise and "
   "explainable but only cover the constructions someone wrote a rule for. The two are complementary, and the evaluation "
-  "in Section 8 confirms that the combination beats both.")
+  "in Section 8 confirms that the combination beats both. Nothing in the system is trained or fine-tuned by us; "
+  "Section 4.8 states exactly which parts are pretrained inference, which are hand-written and what was only tuned.")
 h("4.2 Stage 1: rule-based detector and corrector (gec/rules.py)", 2)
 p("Each rule inspects the dependency parse of the sentence, so its decision depends on syntactic context. Each rule "
   "returns the token span, the replacement, the error category and a natural-language explanation.")
@@ -288,6 +289,29 @@ bullets([
     "English only; the model runs on CPU at roughly 0.3 to 1 second per sentence.",
 ])
 
+h("4.8 Pretrained inference versus training or fine-tuning", 2)
+p("The assignment asks us to separate using a pretrained model for inference from training or fine-tuning a model. "
+  "This project does inference only. No gradient step is ever taken, no weights are updated, and no training or "
+  "fine-tuning script exists in the code base. Table 4 lists every component.")
+p("Table 4. What is pretrained, what is trained by us, and what is only configured.", bold=True, size=10)
+table(["Component", "Origin", "Trained / fine-tuned by us?", "How it is used here"], [
+    ("T5-base grammar model (vennify/t5-base-grammar-correction)", "Pretrained by Google (T5), then fine-tuned on JFLEG by its authors (vennify)",
+     "No", "Inference: beam-search generation and forced-decoding likelihood scores, weights frozen (model.eval(), torch.no_grad())"),
+    ("spaCy en_core_web_sm (tagger, parser, lemmatiser)", "Pretrained, downloaded as a package", "No",
+     "Inference: part-of-speech tags and dependency parse feed the rules"),
+    ("ERRANT 3.0 (edit alignment and classification)", "Rule-based tool, no learned weights", "No", "Extracts and labels edits between original and corrected text"),
+    ("lemminflect (word inflection)", "Pretrained lookup/statistical inflection library", "No", "Produces inflected forms for rule corrections"),
+    ("8 grammar rule families (gec/rules.py)", "Written by us by hand", "Not a model: no learning", "Pattern rules over the dependency parse"),
+    ("Over-correction guard (gec/pipeline.py)", "Written by us: edit-type whitelist, 50% rewrite budget, likelihood margin", "No learned parameters",
+     "Reuses the frozen T5 probabilities to accept or reject each edit"),
+], [1.7, 1.7, 1.1, 2.1], size=8)
+p("What was tuned, and why it is not training. One hyper-parameter, the guard likelihood margin (0.5), was chosen by "
+  "sweeping values on a 200-sentence BEA-2019 tuning split (Table 3). This is selecting a threshold, not updating model "
+  "parameters. The 300-sentence BEA evaluation split and the 60-sentence custom test set were never used for this choice. "
+  "BEA-2019 data is used for analysis, tuning of that one threshold and evaluation only; it is not used as training data.")
+p("Consequence for the results. Because the T5 checkpoint was fine-tuned by others on JFLEG, not on BEA-2019, its recall on "
+  "BEA-2019 is limited (Section 8.3). Fine-tuning on BEA-2019 training data is listed as future work (Section 9), not something done in this submission.")
+
 # ------------------------------------------------------------------ 5
 h("5. Flask API implementation (Task 2A)")
 table(["Endpoint", "Purpose"], [
@@ -339,7 +363,7 @@ figure("09_responsive_narrow_viewport.jpg", "Figure 8. Responsive layout in a 48
 
 # ------------------------------------------------------------------ 7
 h("7. Sample input and output")
-p("Table 4. Output of the default configuration on the ten illustrative test cases of the problem statement.", bold=True, size=10)
+p("Table 5. Output of the default configuration on the ten illustrative test cases of the problem statement.", bold=True, size=10)
 table(["No.", "Input sentence", "System output", "Detected category", "Result"],
       [(i, hyb["T%02d" % i]["source"], hyb["T%02d" % i]["output"], hyb["T%02d" % i]["predicted_category"],
         "Correct" if hyb["T%02d" % i]["exact_match"] == "True" else "Wrong") for i in range(1, 11)],
@@ -381,9 +405,9 @@ def comparison(res):
 
 HEAD = ["Configuration", "TP", "FP", "FN", "P", "R", "F0.5", "GLEU", "Exact", "Over-corrected controls"]
 W = [2.0, 0.4, 0.4, 0.4, 0.55, 0.55, 0.55, 0.55, 0.6, 1.2]
-p("Table 5. Results on test set 1 (60 sentences).", bold=True, size=10)
+p("Table 6. Results on test set 1 (60 sentences).", bold=True, size=10)
 table(HEAD, comparison(custom), W, size=8.5)
-p("Table 6. Results on test set 2 (300 unseen BEA-2019 sentences).", bold=True, size=10)
+p("Table 7. Results on test set 2 (300 unseen BEA-2019 sentences).", bold=True, size=10)
 table(HEAD, comparison(bea), W, size=8.5)
 c, b = custom["results"], bea["results"]
 A_, B_, C_ = "A. Rule-based only", "B. Pretrained T5 only", "C. Hybrid (rules + T5), no guard"
@@ -405,14 +429,14 @@ bullets([
     "two test sets should not be compared with each other: test set 1 contains one clear textbook error per sentence.",
 ])
 dres = c[D]
-p("Table 7. Default configuration on test set 1, by category (sentences corrected exactly as the reference).", bold=True, size=10)
+p("Table 8. Default configuration on test set 1, by category (sentences corrected exactly as the reference).", bold=True, size=10)
 table(["Category", "Exactly corrected"], sorted(dres["per_category_exact"].items()), [3.0, 1.6])
 p("Error classification: for %s of the erroneous test sentences the category reported by the application matches the "
   "category of the test item. Sentence-level detection: precision %s, recall %s." % (
       pct(dres["category_accuracy"]), f3(dres["detection_precision"]), f3(dres["detection_recall"])))
 
 h("8.4 Error analysis: failure cases", 2)
-p("Table 8. Sentences of test set 1 that the default configuration did not handle correctly.", bold=True, size=10)
+p("Table 9. Sentences of test set 1 that the default configuration did not handle correctly.", bold=True, size=10)
 fails = [r for r in hyb.values() if r["exact_match"] != "True"]
 table(["ID", "Input", "System output", "Expected", "Type of failure"],
       [(r["id"], r["source"], r["output"], r["reference"], r["outcome"]) for r in fails], [0.4, 1.7, 1.7, 1.7, 1.1], size=8)
@@ -450,7 +474,7 @@ bullets([
     "unchanged, so it counts as over-correction although most readers would accept the change.",
 ])
 h("8.5 Over-correction analysis", 2)
-p("Table 9. How often each configuration modifies a grammatically correct sentence.", bold=True, size=10)
+p("Table 10. How often each configuration modifies a grammatically correct sentence.", bold=True, size=10)
 table(["Configuration", "Test set 1 controls (16)", "BEA-2019 correct sentences (100)"],
       [(k, "%d (%s)" % (c[k]["overcorrected"], pct(c[k]["overcorrection_rate"])),
         "%d (%s)" % (b[k]["overcorrected"], pct(b[k]["overcorrection_rate"]))) for k in c], [2.8, 1.9, 1.9])

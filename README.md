@@ -12,6 +12,10 @@ A three-layer web application that detects, classifies, explains and corrects En
 
 Static demo of the interface (GitHub Pages, replays recorded API responses): https://shivam2003-dev.github.io/grammar-error-correction/
 
+Live app (Hugging Face Space, runs the full hybrid engine): https://shivam-kumar17-grammar-error-correction.hf.space
+
+Docker: `docker build -t gec . && docker run -p 7860:7860 gec` (CPU image; `deploy_hf.sh` publishes it to a Hugging Face Space).
+
 ## Group members
 
 | Name | Contribution |
@@ -33,6 +37,13 @@ text -> normalise -> sentence split
 ```
 
 The T5 checkpoint is used **for inference only**. Nothing is trained or fine-tuned in this project.
+
+| Component | Pretrained? | Trained/fine-tuned by us? |
+|---|---|---|
+| T5-base `vennify/t5-base-grammar-correction` | Yes (fine-tuned on JFLEG by its authors) | No: frozen weights, generation and likelihood scoring only |
+| spaCy `en_core_web_sm` | Yes | No |
+| ERRANT, lemminflect | Tools / libraries | No |
+| 8 rule families, over-correction guard | Written by hand | No learning; only the guard margin (0.5) was chosen on a 200-sentence BEA tuning split |
 
 Error categories: subject-verb agreement, verb tense and aspect, verb form, article and determiner,
 preposition, pronoun, word order, singular/plural noun (plus spelling / word form from the model).
